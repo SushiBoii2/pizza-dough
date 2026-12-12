@@ -162,6 +162,14 @@ footer.site p { margin: 0 0 6px; }
 .cards b { display: block; margin-bottom: 2px; }
 .cards span { display: block; font-size: 0.88rem; color: var(--muted); }
 .aff { font-weight: 600; }
+.aff-block {
+  margin: 22px 0 0; padding: 14px 16px; background: var(--wash);
+  border: 1px solid var(--line); border-radius: var(--radius);
+}
+.aff-note { font-size: 0.82rem; color: var(--muted); margin: 0 0 10px; }
+.aff-list { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 7px; font-size: 0.92rem; }
+.aff-list li { margin: 0; }
+.aff-block .small { margin: 0; font-size: 0.78rem; }
 .small { font-size: 0.85rem; color: var(--muted); }
 
 @media (min-width: 560px) {
