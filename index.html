@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pizza Dough Calculator: Grams and Baker's Percentages</title>
+<meta name="description" content="Free pizza dough calculator. Enter dough balls, ball weight and hydration to get flour, water, salt and yeast in grams, plus baker's percentages. Poolish, biga and cold ferment are built in.">
+<link rel="canonical" href="https://sushiboii2.github.io/pizza-dough/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Pizza Dough Calculator",
+  "url": "https://sushiboii2.github.io/pizza-dough/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Needs JavaScript",
+  "description": "Works out flour, water, salt and yeast weights for pizza dough from dough ball count, ball weight and hydration, and shows every number as a baker's percentage.",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "AUD" }
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="favicon.svg" alt="" width="22" height="22"> Pizza Dough Calculator</a>
+    <nav class="site">
+      <a href="index.html" aria-current="page">Calculator</a>
+      <a href="recipes/index.html">Recipes</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1>Pizza dough calculator</h1>
+    <p class="lede">Enter what you want to bake. This page gives you the flour, water, salt and yeast by weight, in grams and in baker's percentages. Nothing is saved and nothing is sent anywhere.</p>
+
+    <form class="card" id="calc" autocomplete="off">
+      <fieldset>
+        <legend>How much dough</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="balls">Dough balls</label>
+            <input type="number" id="balls" name="balls" value="4" min="1" max="60" step="1" inputmode="numeric">
+            <span class="hint">One ball is one pizza.</span>
+          </div>
+          <div class="field">
+            <label for="ballWeight">Weight of each ball, <span data-unit-label>g</span></label>
+            <input type="number" id="ballWeight" name="ballWeight" value="250" min="40" max="2000" step="1" inputmode="decimal">
+            <span class="hint">250 g suits a Neapolitan pie. 280 g suits a 12 inch New York pie.</span>
+          </div>
+          <div class="field">
+            <span class="label" id="unitLabel">Units</span>
+            <div class="units" role="radiogroup" aria-labelledby="unitLabel">
+              <label><input type="radio" name="unit" value="metric" checked><span>Grams</span></label>
+              <label><input type="radio" name="unit" value="us"><span>Ounces</span></label>
+            </div>
+            <span class="hint">The percentages do not change.</span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Recipe percentages</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="hydration">Water, % of flour <output id="hydrationOut" for="hydration">62%</output></label>
+            <input type="range" id="hydration" name="hydration" min="45" max="95" value="62" step="1">
+            <span class="hint">62% is classic. 70% is wet and open.</span>
+          </div>
+          <div class="field">
+            <label for="salt">Salt, % of flour</label>
+            <input type="number" id="salt" name="salt" value="2.5" min="0" max="5" step="0.1" inputmode="decimal">
+            <span class="hint">2% to 3% is the usual range.</span>
+          </div>
+          <div class="field">
+            <label for="yeastType">Yeast type</label>
+            <select id="yeastType" name="yeastType">
+              <option value="idy" selected>Instant dry</option>
+              <option value="ady">Active dry</option>
+              <option value="fresh">Fresh</option>
+            </select>
+            <span class="hint">Fresh yeast needs about 3 times as much as instant dry.</span>
+          </div>
+          <div class="field">
+            <label for="ferment">Ferment</label>
+            <select id="ferment" name="ferment">
+              <option value="same">Same day</option>
+              <option value="h24" selected>24 hours cold</option>
+              <option value="h48">48 hours cold</option>
+              <option value="h72">72 hours cold</option>
+            </select>
+            <span class="hint">More fridge time needs less yeast.</span>
+          </div>
+          <div class="field">
+            <label for="yeastPct">Yeast, % of flour</label>
+            <input type="number" id="yeastPct" name="yeastPct" value="0.25" min="0" max="3" step="0.01" inputmode="decimal">
+            <span class="hint">Filled in for you. Change it if you like.</span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Preferment, optional</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="preferment">Kind</label>
+            <select id="preferment" name="preferment">
+              <option value="none" selected>None</option>
+              <option value="poolish">Poolish, wet</option>
+              <option value="biga">Biga, stiff</option>
+            </select>
+            <span class="hint">A preferment adds flavour and strength.</span>
+          </div>
+          <div class="span-2" id="prefFields" hidden>
+            <div class="grid">
+              <div class="field">
+                <label for="prefPct">Preferment flour, % of all flour</label>
+                <input type="number" id="prefPct" name="prefPct" value="40" min="5" max="70" step="1" inputmode="numeric">
+                <span class="hint">30% to 50% is normal.</span>
+              </div>
+              <div class="field">
+                <label for="prefHyd">Water in the preferment, % of its flour</label>
+                <input type="number" id="prefHyd" name="prefHyd" value="100" min="40" max="130" step="1" inputmode="numeric">
+                <span class="hint">100% for poolish, 55% for biga.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Extras, optional</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="oil">Oil, % of flour</label>
+            <input type="number" id="oil" name="oil" value="0" min="0" max="20" step="0.5" inputmode="decimal">
+            <span class="hint">Pan and New York styles use 1% to 6%.</span>
+          </div>
+          <div class="field">
+            <label for="sugar">Sugar, % of flour</label>
+            <input type="number" id="sugar" name="sugar" value="0" min="0" max="10" step="0.5" inputmode="decimal">
+            <span class="hint">0% for Neapolitan. 1% helps browning.</span>
+          </div>
+        </div>
+      </fieldset>
+    </form>
+
+    <div class="card" id="results" aria-live="polite">
+      <h2 class="tight">Your dough</h2>
+      <p class="summary" id="summary"></p>
+      <div class="table-scroll">
+        <table class="calc-table">
+          <thead>
+            <tr><th scope="col">Ingredient</th><th scope="col">Weight</th><th scope="col">Baker's %</th></tr>
+          </thead>
+          <tbody id="resultRows"></tbody>
+        </table>
+      </div>
+      <ul class="why" id="whyList"></ul>
+      <p class="yeast-line" id="yeastLine"></p>
+
+      <div class="pref" id="prefBlock" hidden>
+        <h3 id="prefTitle">Preferment first, then the main dough</h3>
+        <p class="subhead">Preferment</p>
+        <div class="table-scroll">
+          <table class="calc-table"><thead><tr><th scope="col">Ingredient</th><th scope="col">Weight</th><th></th></tr></thead><tbody id="prefRows"></tbody></table>
+        </div>
+        <p class="subhead">Main dough</p>
+        <div class="table-scroll">
+          <table class="calc-table"><thead><tr><th scope="col">Ingredient</th><th scope="col">Weight</th><th></th></tr></thead><tbody id="mainRows"></tbody></table>
+        </div>
+        <p class="pref-note" id="prefNote"></p>
+      </div>
+    </div>
+
+    <noscript><p class="note">This calculator needs JavaScript. The recipe pages list the same weights as plain numbers, so you can still bake from them.</p></noscript>
+
+    <section class="prose">
+      <h2>What the numbers mean</h2>
+      <p>Flour is always 100%. Every other ingredient is a share of the flour, so 62% water means 62 g of water for every 100 g of flour. Change the number of pizzas and the percentages stay the same. That is why baker's percentages are worth learning: one recipe scales to any batch.</p>
+      <p>The yeast number is the only one that moves on its own. A same-day dough needs the most yeast. A 72 hour cold ferment needs a third of that, because the fridge does the work. Pick a longer ferment and the calculator lowers the yeast for you.</p>
+      <p>Total dough weight is the sum of every ingredient. The calculator starts from your ball weight and works backwards to the flour, so the batching is exact and nothing is left over.</p>
+
+      <h2>Three steps from numbers to pizza</h2>
+      <ol>
+        <li>Weigh everything on a scale that reads 0.1 g. Small yeast weights are the one place where guessing hurts.</li>
+        <li>Mix, knead, then let the dough rest for the time your ferment row says. Ball it before the cold ferment, not after.</li>
+        <li>Take the balls out 2 to 4 hours before baking, then stretch and bake as hot as your oven goes.</li>
+      </ol>
+
+      <p class="small">A 0.1 g scale makes the yeast number real: <a class="aff" data-aff="scale" href="https://www.amazon.com.au/s?k=digital+kitchen+scale+0.1g">digital kitchen scales on Amazon</a>. That is an affiliate link, explained on the <a href="affiliate-disclosure.html">affiliate disclosure</a> page.</p>
+    </section>
+
+    <p class="ad-label">Advertisement</p>
+    <div class="ad-slot" data-ad-slot="home-after-intro" aria-hidden="true">Ad space</div>
+
+    <section>
+      <h2>Recipes that use these numbers</h2>
+      <ul class="cards">
+        <li><a href="recipes/neapolitan.html"><b>Neapolitan</b><span>250 g balls, 62% water, 48 hour cold ferment, very hot oven.</span></a></li>
+        <li><a href="recipes/new-york.html"><b>New York</b><span>280 g balls, 63% water, oil and a little sugar, 24 hours.</span></a></li>
+        <li><a href="recipes/home-oven.html"><b>Home oven, same day</b><span>240 g balls, 60% water, ready in about 8 hours.</span></a></li>
+        <li><a href="recipes/pan-pizza.html"><b>Pan pizza</b><span>300 g balls, 70% water, 6% oil, crisp base.</span></a></li>
+        <li><a href="recipes/gluten-free.html"><b>Gluten free</b><span>What changes, and a starting formula that works.</span></a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <nav>
+      <a href="privacy.html">Privacy</a>
+      <a href="affiliate-disclosure.html">Affiliate disclosure</a>
+      <a href="contact.html">Contact</a>
+      <a href="recipes/index.html">Recipes</a>
+    </nav>
+    <p>Free to use. No account, no sign-up, no tracking.</p>
+    <p>Run by one person in Australia. Raw flour is not ready to eat; cook your dough properly.</p>
+  </div>
+</footer>
+
+<script src="assets/dough.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
