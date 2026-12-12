@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Pizza">
+  <circle cx="32" cy="32" r="30" fill="#b8402a"/>
+  <circle cx="32" cy="32" r="24" fill="#f5d9a8"/>
+  <circle cx="24" cy="26" r="5" fill="#a8331f"/>
+  <circle cx="41" cy="30" r="6" fill="#a8331f"/>
+  <circle cx="29" cy="43" r="5" fill="#a8331f"/>
+  <circle cx="42" cy="44" r="2.5" fill="#4b7a3a"/>
+</svg>
