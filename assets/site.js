@@ -1,4 +1,4 @@
-/* Fills affiliate links from assets/config.js and shows the contact address.
+/* Builds the affiliate links from assets/config.js and shows the contact address.
    Nothing here tracks a reader. */
 (function () {
   'use strict';
@@ -8,14 +8,25 @@
   var host = cfg.amazonHost || 'www.amazon.com.au';
   var items = cfg.items || {};
 
+  /* A product page when the item has an ASIN, a search page if it does not. */
+  function linkFor(item) {
+    var base, sep;
+    if (item.asin) {
+      base = 'https://' + host + '/dp/' + encodeURIComponent(item.asin);
+      sep = '?';
+    } else {
+      base = 'https://' + host + '/s?k=' + encodeURIComponent(item.q || '');
+      sep = '&';
+    }
+    return tag ? base + sep + 'tag=' + encodeURIComponent(tag) : base;
+  }
+
   var links = document.querySelectorAll('[data-aff]');
   for (var i = 0; i < links.length; i++) {
     var link = links[i];
     var item = items[link.getAttribute('data-aff')];
     if (!item) { continue; }
-    var url = 'https://' + host + '/s?k=' + encodeURIComponent(item.q);
-    if (tag) { url += '&tag=' + encodeURIComponent(tag); }
-    link.href = url;
+    link.href = linkFor(item);
     link.target = '_blank';
     link.rel = 'sponsored nofollow noopener';
   }
