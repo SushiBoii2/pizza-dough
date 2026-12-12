@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About This Site</title>
+<meta name="description" content="Who runs this pizza dough calculator, how the numbers are worked out, and why it is free.">
+<link rel="canonical" href="https://sushiboii2.github.io/pizza-dough/about.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="favicon.svg" alt="" width="22" height="22"> Pizza Dough Calculator</a>
+    <nav class="site">
+      <a href="index.html">Calculator</a>
+      <a href="recipes/index.html">Recipes</a>
+      <a href="about.html" aria-current="page">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap prose">
+    <h1>About this site</h1>
+    <p class="lede">One page that does one job: turn a ball count and a ball weight into exact ingredient weights.</p>
+
+    <h2>What it is</h2>
+    <p>A free pizza dough calculator, built by one person in Australia. It is a static page. There is no account, no database, no server doing sums, and no email list to join. The whole site is a few small files, and it loads in well under a second on a phone.</p>
+
+    <h2>How the numbers are worked out</h2>
+    <p>Every ingredient is a percentage of the flour weight, and the flour is 100%. To find the flour, the calculator divides the total dough weight by the sum of all the percentages:</p>
+    <p><b>flour = total dough weight / (1 + water% + salt% + yeast% + oil% + sugar%)</b></p>
+    <p>Then it multiplies the flour by each percentage. The yeast number comes from a small table: a same-day dough uses 0.5% instant dry yeast, 24 hours cold uses 0.25%, 48 hours uses 0.15%, and 72 hours uses 0.10%. Active dry yeast is 1.25 times the instant amount, and fresh yeast is 3 times. These are ordinary bakery figures, not a secret method.</p>
+    <p>You can read the code that does it: <a href="https://github.com/SushiBoii2/pizza-dough/blob/main/assets/dough.js">assets/dough.js</a>.</p>
+
+    <h2>How the recipes were made</h2>
+    <p>Each recipe page starts with a ball count and a ball weight, then uses the same maths as the calculator. The weights on the page are rounded to 0.1 g or to the nearest gram, and each page shows the multiplication so you can check it.</p>
+
+    <h2>Why it is free</h2>
+    <p>Some equipment links go to Amazon, and the site may earn a commission if you buy through one. There are no ads today. That is the whole business model, and it is spelled out on the <a href="affiliate-disclosure.html">affiliate disclosure</a> page.</p>
+
+    <h2>Limits</h2>
+    <p>The maths is reliable. The baking advice is a starting point, not a rule. Flour differs between brands, ovens differ, and a dough that works in one kitchen can fail in another. Adjust water before you blame the recipe. Nothing here is food safety or medical advice; raw flour should not be eaten.</p>
+
+    <h2>Corrections</h2>
+    <p>If a number is wrong, the <a href="contact.html">contact page</a> has the address. A correction with a source is welcome.</p>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <nav>
+      <a href="privacy.html">Privacy</a>
+      <a href="affiliate-disclosure.html">Affiliate disclosure</a>
+      <a href="contact.html">Contact</a>
+      <a href="recipes/index.html">Recipes</a>
+    </nav>
+    <p>Free to use. No account, no sign-up, no tracking.</p>
+    <p>Run by one person in Australia. Raw flour is not ready to eat; cook your dough properly.</p>
+  </div>
+</footer>
+</body>
+</html>
