@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Scale a Pizza Dough Recipe Up or Down</title>
+<meta name="description" content="Scale any pizza dough recipe with one multiplication and a table of exact weights for 1 to 12 balls. Includes pie size weights and the mistakes that spoil a doubled batch.">
+<link rel="canonical" href="https://sushiboii2.github.io/pizza-dough/guides/scale-a-recipe.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../favicon.svg" alt="" width="22" height="22"> Pizza Dough Calculator</a>
+    <nav class="site">
+      <a href="../index.html">Calculator</a>
+      <a href="../recipes/index.html">Recipes</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1>How to scale a pizza dough recipe up or down</h1>
+    <p class="lede">More guests, or half a batch. One multiplication keeps the dough the same. Here are the numbers and the two things that break when you double a batch.</p>
+
+    <section class="prose">
+      <h2>Multiply the dough weight, not the flour</h2>
+      <p>Start from the weight of dough you want, then split it. A recipe for four 250 g balls makes 1,000 g of dough. Six balls of the same size need 1,500 g, so every ingredient goes up by 1.5. That is the whole method:</p>
+      <p><b>scale factor = new total dough weight / old total dough weight</b></p>
+      <p>A single ingredient can be scaled the same way. The recipe has 608 g of flour; 608 x 1.5 = 912 g. Water 377 x 1.5 = 565 g. Salt 15.2 x 1.5 = 22.8 g. Yeast 0.6 x 1.5 = 0.9 g.</p>
+      <p>Do not add a percentage "for luck". If the water was right at four balls, it is right at twelve.</p>
+
+      <h2>From the flour, if you only know the percentages</h2>
+      <p>Baker's percentages give a second route, and it is the one the calculator uses. The flour is 100%, and every other ingredient is a share of it. Total dough weight is the sum of the shares:</p>
+      <p><b>flour = total dough weight / (1 + water% + salt% + yeast% + oil% + sugar%)</b></p>
+      <p>For 7 Neapolitan balls at 250 g with 62% water, 2.5% salt and 0.1% yeast: total 1,750 g, shares 1 + 0.62 + 0.025 + 0.001 = 1.646, so flour = 1,750 / 1.646 = <b>1,063 g</b>. Then water 1,063 x 0.62 = 659 g, salt 27 g, yeast 1.1 g. The four weights add back to 1,750 g.</p>
+
+      <h2>Table: Neapolitan dough at 250 g a ball</h2>
+      <p>62% water, 2.5% salt, 0.1% instant dry yeast. Round to the nearest gram on a kitchen scale.</p>
+      <div class="table-scroll">
+        <table class="recipe-table">
+          <thead><tr><th scope="col">Balls</th><th scope="col">Dough</th><th scope="col">Flour</th><th scope="col">Water</th><th scope="col">Salt</th><th scope="col">Yeast</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1</th><td>250 g</td><td>152 g</td><td>94 g</td><td>3.8 g</td><td>0.2 g</td></tr>
+            <tr><th scope="row">2</th><td>500 g</td><td>304 g</td><td>188 g</td><td>7.6 g</td><td>0.3 g</td></tr>
+            <tr><th scope="row">3</th><td>750 g</td><td>456 g</td><td>283 g</td><td>11.4 g</td><td>0.5 g</td></tr>
+            <tr><th scope="row">4</th><td>1,000 g</td><td>608 g</td><td>377 g</td><td>15.2 g</td><td>0.6 g</td></tr>
+            <tr><th scope="row">6</th><td>1,500 g</td><td>911 g</td><td>565 g</td><td>22.8 g</td><td>0.9 g</td></tr>
+            <tr><th scope="row">8</th><td>2,000 g</td><td>1,215 g</td><td>753 g</td><td>30.4 g</td><td>1.2 g</td></tr>
+            <tr><th scope="row">12</th><td>3,000 g</td><td>1,823 g</td><td>1,130 g</td><td>45.6 g</td><td>1.8 g</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Table: how much dough for each pan or peel</h2>
+      <p>Dough weight grows with the area, and area grows with the square of the diameter. A 12 inch pie at 280 g is the reference. A 10 inch pie is not much smaller to look at, but it needs a third less dough.</p>
+      <div class="table-scroll">
+        <table class="recipe-table">
+          <thead><tr><th scope="col">Pie size</th><th scope="col">Dough for a thin base</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">9 inch, 23 cm</th><td>158 g</td></tr>
+            <tr><th scope="row">10 inch, 25 cm</th><td>194 g</td></tr>
+            <tr><th scope="row">11 inch, 28 cm</th><td>235 g</td></tr>
+            <tr><th scope="row">12 inch, 30 cm</th><td>280 g</td></tr>
+            <tr><th scope="row">13 inch, 33 cm</th><td>329 g</td></tr>
+            <tr><th scope="row">14 inch, 36 cm</th><td>381 g</td></tr>
+            <tr><th scope="row">16 inch, 40 cm</th><td>498 g</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Add 15% to 25% for a thicker base, a pan pizza or a pie with a heavy topping. Do not add to the batch size for the same reason twice.</p>
+
+      <h2>Half a batch and double a batch</h2>
+      <p>The 24 hour dough from the calculator, at 250 g a ball, 62% water and 2.5% salt:</p>
+      <div class="table-scroll">
+        <table class="recipe-table">
+          <thead><tr><th scope="col">Batch</th><th scope="col">Flour</th><th scope="col">Water</th><th scope="col">Salt</th><th scope="col">Instant dry yeast</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">2 balls, 500 g</th><td>304 g</td><td>188 g</td><td>7.6 g</td><td>0.8 g</td></tr>
+            <tr><th scope="row">4 balls, 1,000 g</th><td>607 g</td><td>376 g</td><td>15.2 g</td><td>1.5 g</td></tr>
+            <tr><th scope="row">8 balls, 2,000 g</th><td>1,214 g</td><td>753 g</td><td>30.3 g</td><td>3.0 g</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>The two things that break in a big batch</h2>
+      <p><b>1. The mixer, not the maths.</b> A domestic stand mixer handles about 1 kg of dough at 60% water and struggles past 1.5 kg: the motor heats the dough and the hook climbs the mixture. For 3 kg, mix in two batches, or knead by hand in a large tub with folds every 20 minutes instead of continuous kneading.</p>
+      <p><b>2. The fridge, not the maths.</b> Balls need space. They rise by half again, and they must not touch. A tray of twelve 250 g balls needs about 40 x 30 cm. If they touch, they merge and tear when you pull them apart. Two trays on two shelves is better than one crowded tray.</p>
+      <p>One more: a big batch warms up more slowly from the fridge, so add 30 minutes to the warm-up time for 8 balls or more. Cold dough tears.</p>
+
+      <h2>Scaling time as well as weight</h2>
+      <p>Yeast does not scale with the batch, it scales with the plan. A doubled batch with the same percentages has the same ferment time. But the dough is bigger, so it holds its heat longer: the bulk stage runs a little faster and the fridge stage a little slower. If the kitchen is warm, cut the room-temperature bulk by 15 minutes for every extra kilogram of dough.</p>
+
+      <div class="aff-block">
+        <p class="aff-note">As an Amazon Associate I earn from qualifying purchases. The link below is an affiliate link, and the price you pay does not change. <a href="../affiliate-disclosure.html">How this site earns money</a>.</p>
+        <ul class="aff-list">
+          <li><a class="aff" data-aff="scale" href="https://www.amazon.com.au/dp/B07T4G8599?tag=sushidough22-22" target="_blank" rel="sponsored nofollow noopener">NEXT-SHINE 5 kg digital kitchen scale, 0.1 g</a></li>
+        </ul>
+        <p class="small">Prices and stock change. Check the Amazon page before you buy. No brand paid for a place in this list.</p>
+      </div>
+    </section>
+
+    <p class="ad-label">Advertisement</p>
+    <div class="ad-slot" data-ad-slot="guide-mid" aria-hidden="true">Ad space</div>
+
+    <p><a href="dough-too-wet-too-dry.html">Dough too wet or too dry?</a> The next page fixes it with the same sums. Or <a href="../index.html">put any batch size into the calculator</a>.</p>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <nav>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../affiliate-disclosure.html">Affiliate disclosure</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../index.html">Calculator</a>
+    </nav>
+    <p>Free to use. No account, no sign-up, no tracking.</p>
+    <p>Run by one person in Australia. Raw flour is not ready to eat; cook your dough properly.</p>
+  </div>
+</footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
