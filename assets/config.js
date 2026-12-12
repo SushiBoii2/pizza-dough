@@ -1,7 +1,7 @@
 /* Money settings. This is the only file to edit when an account changes. */
 window.SITE_CONFIG = {
   /* Amazon Associates tracking ID, Australian program. */
-  amazonTag: 'sushidough22-22',
+  amazonTag: 'sushidough20a-22',
 
   /* Store used for the links. Change to www.amazon.com if a .com tag is added later. */
   amazonHost: 'www.amazon.com.au',
